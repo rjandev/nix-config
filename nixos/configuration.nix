@@ -26,7 +26,7 @@
     ./virtualisation.nix
     ./gpg.nix
     ./ledger-live.nix
-    ./nvidia.nix
+    ./amd.nix
   ];
 
   # Bootloader.

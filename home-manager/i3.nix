@@ -44,11 +44,9 @@ in
     # screen before suspend. Use loginctl lock-session to lock your screen.
     exec --no-startup-id xss-lock --transfer-sleep-lock -- i3lock --nofork
 
-    # nvidia prime (used to use internal graphics to connect monitor)
-    #exec_always --no-startup-id "xrandr --setprovideroutputsource modesetting NVIDIA-0 && xrandr --auto && xrandr --output DP-1 --refresh 144 && xrandr --output DVI-I-1 --right-of DP-1 && xrandr --output VGA-1-1 --left-of DP-1 --rotation left"
-
-    # set screen resolution
-    exec_always --no-startup-id "xrandr --auto && xrandr --output DP-2 --mode 1920x1080 --rate 144.00 --primary && xrandr --output DP-1 --right-of DP-2 && xrandr --output HDMI-0 --left-of DP-2"
+    # Let XRandR discover the outputs. AMD connector names differ between the
+    # amdgpu and modesetting drivers, so avoid GPU-specific output names here.
+    exec_always --no-startup-id xrandr --auto
 
     # background image
     # exec_always --no-startup-id "nitrogen --restore"
@@ -147,11 +145,6 @@ in
     bindsym $mod+9 workspace number $ws9
     bindsym $mod+0 workspace number $ws10
     #bindsym $mod+b workspace $wsb
-
-    # bind workspace to monitor
-    workspace $ws1 output DP-2
-    workspace $ws2 output DP-1
-    workspace $ws10 output HDMI-0
 
     # move focused container to workspace
     bindsym $mod+Shift+1 move container to workspace number $ws1

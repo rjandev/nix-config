@@ -43,8 +43,6 @@
     "/crypto_keyfile.bin" = null;
   };
 
-  boot.initrd.systemd.enable = true;
-
   # enable swap on luks (TODO replace UUIDs with label)
   boot.initrd.luks.devices."luks-ad14a4a5-8740-4828-9b08-d80466e17192".device =
     "/dev/disk/by-uuid/ad14a4a5-8740-4828-9b08-d80466e17192";
@@ -154,7 +152,10 @@
 
   nix.settings = {
     # Enable flakes and new 'nix' command
-    experimental-features = "nix-command flakes";
+    experimental-features = [
+      "nix-command"
+      "flakes"
+    ];
     # Deduplicate and optimize nix store
     auto-optimise-store = true;
   };
